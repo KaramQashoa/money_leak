@@ -32,7 +32,6 @@ class AppBottomBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BottomAppBar(
-      color: Colors.white,
       child: Row(
         children: [
           item(Icons.home, 'בית', 0),

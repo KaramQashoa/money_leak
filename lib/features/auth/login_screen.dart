@@ -34,7 +34,6 @@ class _LoginScreenState extends State<LoginScreen> {
             decoration: InputDecoration(
                 labelText: label,
                 filled: true,
-                fillColor: Colors.white,
                 border: const OutlineInputBorder(),
             ),
         ),
@@ -48,7 +47,6 @@ class _LoginScreenState extends State<LoginScreen> {
       appBar: AppBar(
         title: const Text('כניסה / הרשמה', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppColors.purple)),
         centerTitle: true,
-        backgroundColor: AppColors.background,
         bottom: const PreferredSize(
           preferredSize: Size.fromHeight(1),
           child: Divider(height: 1, thickness: 1),

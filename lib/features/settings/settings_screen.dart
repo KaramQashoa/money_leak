@@ -7,7 +7,6 @@ class SettingsScreen extends StatelessWidget {
 
   Widget row(String title, String value) {
     return Card(
-      color: Colors.white,
       child: ListTile(title: Text(title), trailing: Text(value)),
     );
   }
@@ -29,7 +28,17 @@ class SettingsScreen extends StatelessWidget {
             row('שפה', 'עברית'),
             row('מטבע ברירת מחדל', '₪ ILS'),
             row('תזכורת ברירת מחדל', '2 ימים לפני'),
-            row('מצב כהה', 'כבוי'),
+            ValueListenableBuilder(
+                valueListenable: themeMode,
+                builder: (context, mode, _) => Card(
+                    child: SwitchListTile(
+                        title: const Text('מצב כהה'),
+                        value: mode == ThemeMode.dark,
+                        onChanged: (on) =>
+                        themeMode.value = on ? ThemeMode.dark : ThemeMode.light,
+                    ),
+                ),
+            ),
             button('ייצוא / גיבוי'),
             button('שחזור מגיבוי'),
             const SizedBox(height: 24),

@@ -9,13 +9,25 @@ class AppColors {
 }
 
 class AppTheme {
-  static ThemeData light() {
-    return ThemeData(
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: AppColors.purple,
-        primary: AppColors.purple,
-      ),
-      scaffoldBackgroundColor: AppColors.background,
-    );
-  }
+    static ThemeData light() {
+        return ThemeData(
+            colorScheme: ColorScheme.fromSeed(
+                seedColor: AppColors.purple,
+                primary: AppColors.purple,
+            ),
+            scaffoldBackgroundColor: AppColors.background,
+        );
+    }
+    static ThemeData dark() {
+        return ThemeData(
+            colorScheme: ColorScheme.fromSeed(
+                seedColor: AppColors.purple,
+                brightness: Brightness.dark,
+            ),
+        );
+    }
+
 }
+
+final themeMode = ValueNotifier(ThemeMode.light);
+
