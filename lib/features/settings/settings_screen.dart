@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-
+import '../../core/l10n/strings.dart';
 import '../../core/theme/app_theme.dart';
 import '../auth/login_screen.dart';
 
 // מסך הגדרות
+
+final reminderDays = ValueNotifier(2); // الافتراضي للتذكير يومين
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -24,26 +26,61 @@ class SettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('הגדרות'), centerTitle: true),
+      appBar: AppBar(title: Text(context.tr('הגדרות')), centerTitle: true),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          row('שפה', 'עברית'),
-          row('מטבע ברירת מחדל', '₪ ILS'),
-          row('תזכורת ברירת מחדל', '2 ימים לפני'),
+          
+          // language picker
+          Card(
+            child: ListTile(
+              title: Text(context.tr('שפה')),
+              trailing: DropdownButton<String>(
+                value: language.value,
+                items: const [
+                  DropdownMenuItem(value: 'he', child: Text('עברית')),
+                  DropdownMenuItem(value: 'ar', child: Text('العربية')),
+                  DropdownMenuItem(value: 'en', child: Text('English')),
+                ],
+                onChanged: (v) => language.value = v!,
+              ),
+            ),
+          ),
+
+          row(context.tr('מטבע ברירת מחדל'), '₪ ILS'),
+          
+          ValueListenableBuilder(
+            valueListenable: reminderDays,
+            builder: (context, days, _) => Card(
+              child: ListTile(
+                title: Text(context.tr('תזכורות')),
+                trailing: DropdownButton<int>(
+                  value: days,
+                  items: [
+                    DropdownMenuItem(value: 1, child: Text(context.tr('יום לפני'))),
+                    DropdownMenuItem(value: 2, child: Text(context.tr('יומיים לפני'))),
+                    DropdownMenuItem(value: 7, child: Text(context.tr('שבוע לפני'))),
+                  ],
+                  onChanged: (v) => reminderDays.value = v!,
+                ),
+              ),
+            ),
+          ),
+
           ValueListenableBuilder(
             valueListenable: themeMode,
             builder: (context, mode, _) => Card(
               child: SwitchListTile(
-                title: const Text('מצב כהה'),
+                title: Text(context.tr('מצב כהה')),
                 value: mode == ThemeMode.dark,
                 onChanged: (on) =>
                     themeMode.value = on ? ThemeMode.dark : ThemeMode.light,
               ),
             ),
           ),
-          button('ייצוא / גיבוי'),
-          button('שחזור מגיבוי'),
+
+          button(context.tr('ייצוא / גיבוי')),
+          button(context.tr('שחזור מגיבוי')),
           const SizedBox(height: 24),
           // כפתור התנתקות
           FilledButton(
@@ -52,7 +89,7 @@ class SettingsScreen extends StatelessWidget {
               context,
               MaterialPageRoute(builder: (context) => const LoginScreen()),
             ),
-            child: const Text('התנתקות', style: TextStyle(fontSize: 21)),
+            child: Text(context.tr('התנתקות'), style: const TextStyle(fontSize: 21)),
           ),
         ],
       ),

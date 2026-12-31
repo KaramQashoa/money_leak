@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-
+import '../../core/l10n/strings.dart';
 import '../theme/app_theme.dart';
 
 // סרגל תחתון עם כפטורים
@@ -39,8 +39,8 @@ class AppBottomBar extends StatelessWidget {
     return BottomAppBar(
       child: Row(
         children: [
-          item(Icons.home, 'בית', 0),
-          item(Icons.grid_view, 'קטגוריות', 1),
+          item(Icons.home, context.tr('בית'), 0),
+          item(Icons.grid_view, context.tr('קטגוריות'), 1),
           Expanded(
             child: Center(
               child: FloatingActionButton(
@@ -52,7 +52,7 @@ class AppBottomBar extends StatelessWidget {
               ),
             ),
           ),
-          item(Icons.settings, 'הגדרות', 2),
+          item(Icons.settings, context.tr('הגדרות'), 2),
         ],
       ),
     );
