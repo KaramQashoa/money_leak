@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../theme/app_theme.dart';
+
+// סרגל תחתון עם כפטורים
 
 class AppBottomBar extends StatelessWidget {
   const AppBottomBar({
@@ -12,6 +15,8 @@ class AppBottomBar extends StatelessWidget {
   final int index;
   final ValueChanged<int> onTap;
   final VoidCallback onAdd;
+
+  // כפתור
 
   Widget item(IconData icon, String label, int i) {
     final color = index == i ? AppColors.purple : Colors.grey;

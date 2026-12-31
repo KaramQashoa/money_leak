@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+// עצוב צבעים ו מצב כהה
+
 class AppColors {
   static const purple = Color(0xFF6B2F87);
   static const background = Color(0xFFE9DDF3);
@@ -9,25 +11,24 @@ class AppColors {
 }
 
 class AppTheme {
-    static ThemeData light() {
-        return ThemeData(
-            colorScheme: ColorScheme.fromSeed(
-                seedColor: AppColors.purple,
-                primary: AppColors.purple,
-            ),
-            scaffoldBackgroundColor: AppColors.background,
-        );
-    }
-    static ThemeData dark() {
-        return ThemeData(
-            colorScheme: ColorScheme.fromSeed(
-                seedColor: AppColors.purple,
-                brightness: Brightness.dark,
-            ),
-        );
-    }
+  static ThemeData light() {
+    return ThemeData(
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: AppColors.purple,
+        primary: AppColors.purple,
+      ),
+      scaffoldBackgroundColor: AppColors.background,
+    );
+  }
 
+  static ThemeData dark() {
+    return ThemeData(
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: AppColors.purple,
+        brightness: Brightness.dark,
+      ),
+    );
+  }
 }
 
 final themeMode = ValueNotifier(ThemeMode.light);
-

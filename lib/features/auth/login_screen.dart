@@ -1,6 +1,9 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../../core/theme/app_theme.dart';
 import '../main_screen.dart';
+
+// מסך כניסה והרשמה
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -9,11 +12,16 @@ class LoginScreen extends StatefulWidget {
   State<LoginScreen> createState() => _LoginScreenState();
 }
 
+// עריכת כפטורים
+
 class _LoginScreenState extends State<LoginScreen> {
   bool isRegister = false;
 
   Widget tabButton(String text, bool value) {
-    final child = Text(text, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold));
+    final child = Text(
+      text,
+      style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+    );
     void onPressed() => setState(() => isRegister = value);
 
     return Expanded(
@@ -26,17 +34,19 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
+  // שדה קלט
+
   Widget inputField(String label, {bool isPassword = false}) {
     return Padding(
-        padding: const EdgeInsets.only(top: 12),
-        child: TextField(
-            obscureText: isPassword,
-            decoration: InputDecoration(
-                labelText: label,
-                filled: true,
-                border: const OutlineInputBorder(),
-            ),
+      padding: const EdgeInsets.only(top: 12),
+      child: TextField(
+        obscureText: isPassword,
+        decoration: InputDecoration(
+          labelText: label,
+          filled: true,
+          border: const OutlineInputBorder(),
         ),
+      ),
     );
   }
 
@@ -45,7 +55,14 @@ class _LoginScreenState extends State<LoginScreen> {
     return Scaffold(
       // כותרית
       appBar: AppBar(
-        title: const Text('כניסה / הרשמה', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppColors.purple)),
+        title: const Text(
+          'כניסה / הרשמה',
+          style: TextStyle(
+            fontSize: 22,
+            fontWeight: FontWeight.bold,
+            color: AppColors.purple,
+          ),
+        ),
         centerTitle: true,
         bottom: const PreferredSize(
           preferredSize: Size.fromHeight(1),
@@ -92,15 +109,15 @@ class _LoginScreenState extends State<LoginScreen> {
             if (isRegister) inputField('שם מלא'),
             const SizedBox(height: 24),
             SizedBox(
-                width: double.infinity,
-                height: 56,
-                child: FilledButton(
-                    onPressed: () => Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute(builder: (context) => const MainScreen()),
-                    ),
-                    child: const Text('כניסה', style: TextStyle(fontSize: 18)),
+              width: double.infinity,
+              height: 56,
+              child: FilledButton(
+                onPressed: () => Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(builder: (context) => const MainScreen()),
                 ),
+                child: const Text('כניסה', style: TextStyle(fontSize: 18)),
+              ),
             ),
           ],
         ),

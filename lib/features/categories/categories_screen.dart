@@ -1,15 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
+// מסך קטגוריות
+
 class CategoriesScreen extends StatelessWidget {
   const CategoriesScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('קטגוריות'),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: const Text('קטגוריות'), centerTitle: true),
       body: const Center(child: Text('אין עדיין נתונים')),
     );
   }

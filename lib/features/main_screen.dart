@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../core/widgets/bottom_bar.dart';
 import 'home/home_screen.dart';
 import 'settings/settings_screen.dart';
 import 'categories/categories_screen.dart';
+import 'subscriptions/add_subscription_screen.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -19,16 +21,17 @@ class _MainScreenState extends State<MainScreen> {
     return Scaffold(
       body: IndexedStack(
         index: index,
-        children: const [
-          HomeScreen(),
-          CategoriesScreen(),
-          SettingsScreen(),
-        ],
+        children: const [HomeScreen(), CategoriesScreen(), SettingsScreen()],
       ),
       bottomNavigationBar: AppBottomBar(
         index: index,
         onTap: (i) => setState(() => index = i),
-        onAdd: () {}, // صفحة الإضافة بعدين
+        onAdd: () => Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const AddSubscriptionScreen(),
+          ),
+        ),
       ),
     );
   }
