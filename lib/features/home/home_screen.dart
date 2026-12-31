@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-
+import '../../core/l10n/strings.dart';
 import '../../core/theme/app_theme.dart';
 
 // מסך בית
@@ -39,16 +39,16 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text('המנויים שלי'), centerTitle: true),
+      appBar: AppBar(title: Text(context.tr('המנויים שלי')), centerTitle: true),
       body: subs.isEmpty
-          ? const Center(child: Text('אין עדיין מנויים'))
+          ? Center(child: Text(context.tr('אין עדיין מנויים')))
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
                 for (final d in duplicates)
                   Card(
                     color: const Color(0xFFFFF3D6),
-                    child: ListTile(title: Text('חפיפה בקטגוריה: $d')),
+                    child: ListTile(title: Text(context.tr('חפיפה בקטגוריה: $d'))),
                   ),
                 Card(child: ListTile(title: Text('החודש: ${shekel(total)}'))),
                 for (final s in subs)

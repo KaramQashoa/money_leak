@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+
 // קטגוריות מנויים במסך הוספת מנוי
 
 class AppCategory {

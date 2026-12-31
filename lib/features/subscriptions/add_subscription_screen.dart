@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-
+import '../../core/l10n/strings.dart';
 import '../../domain/app_category.dart';
 
 // מסך הוספת מנוי
@@ -32,7 +32,7 @@ class _AddSubscriptionScreenState extends State<AddSubscriptionScreen> {
                         children: [
                             Icon(c.icon, color: c.color, size: 32),
                             const SizedBox(height: 8),
-                            Text(c.label, textAlign: TextAlign.center),
+                            Text(context.tr(c.label), textAlign: TextAlign.center),
                         ],
                     ),
                 ),
@@ -65,7 +65,7 @@ class _AddSubscriptionScreenState extends State<AddSubscriptionScreen> {
   }
 
   String get dateText => nextDate == null
-    ? 'בחר תאריך'
+    ? context.tr('בחר תאריך')
     : '${nextDate!.day}/${nextDate!.month}/${nextDate!.year}';
 
   Widget chip(String text, bool selected, VoidCallback onTap) {
@@ -79,7 +79,7 @@ class _AddSubscriptionScreenState extends State<AddSubscriptionScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('מנוי חדש'), centerTitle: true),
+      appBar: AppBar(title: Text(context.tr('מנוי חדש')), centerTitle: true),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -88,8 +88,8 @@ class _AddSubscriptionScreenState extends State<AddSubscriptionScreen> {
           Card(
             child: ListTile(
               leading: Icon(category.icon, color: category.color),
-              title: Text(category.label),
-              subtitle: const Text('קטגוריה'),
+              title: Text(context.tr(category.label)),
+              subtitle: Text(context.tr('קטגוריה')),
               trailing: const Icon(Icons.arrow_drop_down),
               onTap: pickCategory,
             ),
@@ -97,19 +97,19 @@ class _AddSubscriptionScreenState extends State<AddSubscriptionScreen> {
 
           // input fields for name
           const SizedBox(height: 16),
-          const TextField(
+          TextField(
             decoration: InputDecoration(
-              labelText: 'שם המנוי',
+              labelText: context.tr('שם המנוי'),
               border: OutlineInputBorder(),
             ),
           ),
 
           // input field for amount
           const SizedBox(height: 12),
-          const TextField(
+          TextField(
             keyboardType: TextInputType.numberWithOptions(decimal: true),
             decoration: InputDecoration(
-              labelText: 'סכום',
+              labelText: context.tr('סכום'),
               border: OutlineInputBorder(),
             ),
           ),
@@ -119,8 +119,8 @@ class _AddSubscriptionScreenState extends State<AddSubscriptionScreen> {
           Wrap(
             spacing: 8,
             children: [
-              chip('חודשי', !isYearly, () => isYearly = false),
-              chip('שנתי', isYearly, () => isYearly = true),
+              chip(context.tr('חודשי'), !isYearly, () => isYearly = false),
+              chip(context.tr('שנתי'), isYearly, () => isYearly = true),
             ],
           ),
 
@@ -130,7 +130,7 @@ class _AddSubscriptionScreenState extends State<AddSubscriptionScreen> {
             child: ListTile(
                 leading: const Icon(Icons.calendar_month),
                 title: Text(dateText),
-                subtitle: const Text('תאריך התשלום הבא'),
+                subtitle: Text(context.tr('תאריך התשלום הבא')),
                 onTap: pickDate,
             ),
           ),
@@ -140,14 +140,14 @@ class _AddSubscriptionScreenState extends State<AddSubscriptionScreen> {
           Card(
             child: ListTile(
                 leading: const Icon(Icons.card_giftcard),
-                title: const Text('תקופת ניסיון'),
+                title: Text(context.tr('תקופת ניסיון')),
                 trailing: DropdownButton<int>(
                     value: trialMonths,
                     items: [
-                        const DropdownMenuItem(value: 0, child: Text('ללא')),
-                        const DropdownMenuItem(value: 1, child: Text('חודש')),
+                        DropdownMenuItem(value: 0, child: Text(context.tr('ללא'))),
+                        DropdownMenuItem(value: 1, child: Text(context.tr('חודש'))),
                         for (var m = 2; m <= 12; m++)
-                            DropdownMenuItem(value: m, child: Text('$m חודשים')),
+                            DropdownMenuItem(value: m, child: Text('$m ${context.tr('חודשים')}')),
                     ],
                     onChanged: (m) => setState(() => trialMonths = m!),
                 ),
@@ -158,7 +158,7 @@ class _AddSubscriptionScreenState extends State<AddSubscriptionScreen> {
           const SizedBox(height: 24),
           FilledButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('הוסף מנוי'),
+            child: Text(context.tr('הוסף מנוי')),
           ),
         ],
       ),
