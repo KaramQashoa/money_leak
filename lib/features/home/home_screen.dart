@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/l10n/strings.dart';
 import '../../domain/app_category.dart';
 import '../../domain/subscription.dart';
+import '../../domain/money.dart';
 
 // מסך בית
 
@@ -14,14 +15,15 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('המנויים שלי')), centerTitle: true),
-      body: ValueListenableBuilder(
-        valueListenable: subscriptions,
-        builder: (context, subs, _) {
+      body: ListenableBuilder(
+        listenable: Listenable.merge([subscriptions, currency]),
+        builder: (context, _) { 
+          final subs = subscriptions.value;
           if (subs.isEmpty) {
             return Center(child: Text(context.tr('אין עדיין מנויים')));
           }
 
-          final total = subs.fold<int>(0, (sum, s) => sum + s.monthlyMinor);
+          final total = subs.fold<int>(0, (sum, s) => sum + convert(s.monthlyMinor, s.currencyCode, currency.value));
 
           // فئات فيها أكتر من منوي
           final seen = <String>{};
@@ -46,7 +48,7 @@ class HomeScreen extends StatelessWidget {
                 ),
               Card(
                 child: ListTile(
-                  title: Text('${context.tr('החודש: ')}${shekel(total)}'),
+                  title: Text('${context.tr('החודש: ')}${money(total)}'),
                 ),
               ),
               for (final s in subs) subCard(context, s),
@@ -64,7 +66,7 @@ class HomeScreen extends StatelessWidget {
         leading: Icon(c.icon, color: c.color),
         title: Text(s.name),
         subtitle: Text(context.tr(s.category)),
-        trailing: Text(shekel(s.amountMinor)),
+        trailing: Text(money(convert(s.amountMinor, s.currencyCode, currency.value))),
       ),
     );
   }

@@ -2,11 +2,11 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/theme/app_theme.dart';
 import '../auth/login_screen.dart';
+import '../../domain/money.dart';
 
 // מסך הגדרות
 
 final reminderDays = ValueNotifier(2); // الافتراضي للتذكير يومين
-final currency = ValueNotifier('ILS');
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});

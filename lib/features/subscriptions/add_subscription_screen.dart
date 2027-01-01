@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/l10n/strings.dart';
 import '../../domain/app_category.dart';
 import '../../domain/subscription.dart';
+import '../../domain/money.dart';
 
 // מסך הוספת מנוי
 
@@ -175,6 +176,7 @@ class _AddSubscriptionScreenState extends State<AddSubscriptionScreen> {
                         Subscription(
                             name: name.trim(),
                             category: category.label,
+                            currencyCode: currency.value,
                             amountMinor:
                                 (double.parse(amount.replaceAll(',', '.')) * 100).round(),
                                 isYearly: isYearly,

@@ -9,6 +9,7 @@ class Subscription {
     required this.isYearly,
     required this.nextDate,
     required this.trialMonths,
+    required this.currencyCode,
   });
 
   final String name;
@@ -17,6 +18,7 @@ class Subscription {
   final bool isYearly;
   final DateTime nextDate;
   final int trialMonths;
+  final String currencyCode;
 
   int get monthlyMinor => isYearly ? (amountMinor / 12).round() : amountMinor;
 }
