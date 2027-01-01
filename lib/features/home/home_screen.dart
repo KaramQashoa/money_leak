@@ -1,66 +1,71 @@
 import 'package:material_ui/material_ui.dart';
 import '../../core/l10n/strings.dart';
-import '../../core/theme/app_theme.dart';
+import '../../domain/app_category.dart';
+import '../../domain/subscription.dart';
 
 // מסך בית
 
-// كلاس مؤقت، بمرحلة الكلاسات منوسّعه
-class Subscription {
-  const Subscription(this.name, this.category, this.amountMinor);
-  final String name;
-  final String category;
-  final int amountMinor; // بالأغورات
-}
-
 String shekel(int minor) => '₪${(minor / 100).toStringAsFixed(2)}';
 
-// התחלת מכך הבית
-
-class HomeScreen extends StatefulWidget {
+class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
-  State<HomeScreen> createState() => _HomeScreenState();
-}
-
-class _HomeScreenState extends State<HomeScreen> {
-  // empty list of subscriptions
-  final List<Subscription> subs = [];
-
-  @override
   Widget build(BuildContext context) {
-    final total = subs.fold<int>(0, (sum, s) => sum + s.amountMinor);
-
-    // فئات فيها أكتر من منوي
-    final seen = <String>{};
-    final duplicates = <String>{};
-    for (final s in subs) {
-      if (!seen.add(s.category)) duplicates.add(s.category);
-    }
-
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('המנויים שלי')), centerTitle: true),
-      body: subs.isEmpty
-          ? Center(child: Text(context.tr('אין עדיין מנויים')))
-          : ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
-                for (final d in duplicates)
-                  Card(
-                    color: const Color(0xFFFFF3D6),
-                    child: ListTile(title: Text(context.tr('חפיפה בקטגוריה: $d'))),
-                  ),
-                Card(child: ListTile(title: Text('החודש: ${shekel(total)}'))),
-                for (final s in subs)
-                  Card(
-                    child: ListTile(
-                      title: Text(s.name),
-                      subtitle: Text(s.category),
-                      trailing: Text(shekel(s.amountMinor)),
+      body: ValueListenableBuilder(
+        valueListenable: subscriptions,
+        builder: (context, subs, _) {
+          if (subs.isEmpty) {
+            return Center(child: Text(context.tr('אין עדיין מנויים')));
+          }
+
+          final total = subs.fold<int>(0, (sum, s) => sum + s.monthlyMinor);
+
+          // فئات فيها أكتر من منوي
+          final seen = <String>{};
+          final duplicates = <String>{};
+          for (final s in subs) {
+            if (s.category == 'אחר' || s.category == 'תקשורת') continue;
+            if (!seen.add(s.category)) duplicates.add(s.category);
+          }
+
+          return ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              for (final d in duplicates)
+                Card(
+                  color: const Color(0xFFFFF3D6),
+                  child: ListTile(
+                    textColor: Colors.black87,
+                    title: Text(
+                      '${context.tr('חפיפה בקטגוריה: ')}${context.tr(d)}',
                     ),
                   ),
-              ],
-            ),
+                ),
+              Card(
+                child: ListTile(
+                  title: Text('${context.tr('החודש: ')}${shekel(total)}'),
+                ),
+              ),
+              for (final s in subs) subCard(context, s),
+            ],
+          );
+        },
+      ),
+    );
+  }
+
+  Widget subCard(BuildContext context, Subscription s) {
+    final c = categories.firstWhere((c) => c.label == s.category);
+    return Card(
+      child: ListTile(
+        leading: Icon(c.icon, color: c.color),
+        title: Text(s.name),
+        subtitle: Text(context.tr(s.category)),
+        trailing: Text(shekel(s.amountMinor)),
+      ),
     );
   }
 }

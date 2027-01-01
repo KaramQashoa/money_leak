@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../core/l10n/strings.dart';
 import '../../domain/app_category.dart';
+import '../../domain/subscription.dart';
 
 // מסך הוספת מנוי
 
@@ -167,7 +168,23 @@ class _AddSubscriptionScreenState extends State<AddSubscriptionScreen> {
           // כפטור הוספה
           const SizedBox(height: 24),
           FilledButton(
-            onPressed: isValid ? () => Navigator.pop(context) : null,
+            onPressed: isValid
+                ? () {
+                    subscriptions.value = [
+                        ...subscriptions.value,
+                        Subscription(
+                            name: name.trim(),
+                            category: category.label,
+                            amountMinor:
+                                (double.parse(amount.replaceAll(',', '.')) * 100).round(),
+                                isYearly: isYearly,
+                                nextDate: nextDate!,
+                                trialMonths: trialMonths,
+                        ),
+                    ];
+                    Navigator.pop(context);
+                }
+              : null,
             child: Text(context.tr('הוסף מנוי')),
           ),
         ],
