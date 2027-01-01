@@ -51,6 +51,14 @@ class _AddSubscriptionScreenState extends State<AddSubscriptionScreen> {
 
   int trialMonths = 0;
 
+  String name = '';
+    String amount = '';
+
+    bool get isValid =>
+        name.trim().isNotEmpty &&
+        (double.tryParse(amount.replaceAll(',', '.')) ?? 0) > 0 &&
+        nextDate != null;
+
   Future<void> pickDate() async {
     final now = DateTime.now();
     final picked = await showDatePicker(
@@ -98,15 +106,17 @@ class _AddSubscriptionScreenState extends State<AddSubscriptionScreen> {
           // input fields for name
           const SizedBox(height: 16),
           TextField(
+            onChanged: (v) => setState(() => name = v),
             decoration: InputDecoration(
               labelText: context.tr('שם המנוי'),
               border: OutlineInputBorder(),
             ),
           ),
 
-          // input field for amount
+          // input field for Price
           const SizedBox(height: 12),
           TextField(
+            onChanged: (v) => setState(() => amount = v),
             keyboardType: TextInputType.numberWithOptions(decimal: true),
             decoration: InputDecoration(
               labelText: context.tr('סכום'),
@@ -157,7 +167,7 @@ class _AddSubscriptionScreenState extends State<AddSubscriptionScreen> {
           // כפטור הוספה
           const SizedBox(height: 24),
           FilledButton(
-            onPressed: () => Navigator.pop(context),
+            onPressed: isValid ? () => Navigator.pop(context) : null,
             child: Text(context.tr('הוסף מנוי')),
           ),
         ],

@@ -44,6 +44,14 @@ const translations = {
   'שם המנוי': ['اسم الاشتراك', 'Subscription name'],
   'סכום': ['المبلغ', 'Price'],
   'בחר תאריך': ['اختر تاريخ', 'Select date'],
+  'כניסה / הרשמה': ['دخول / تسجيل', 'Log in / Sign up'],
+  'מעקב מנויים וחיובים חוזרים': ['متابعة الاشتراكات والدفعات المتكررة', 'Track subscriptions and recurring charges'],
+  'כניסה': ['دخول', 'Log in'],
+  'הרשמה': ['تسجيل', 'Sign up'],
+  'שם משתמש': ['اسم المستخدم', 'Username'],
+  'סיסמה': ['كلمة السر', 'Password'],
+  'שם מלא': ['الاسم الكامل', 'Full name'],
+  'הכסף נוזל': ['تضيع الاموال', 'Money Leak'],
 };
 
 class LanguageScope extends InheritedNotifier<ValueNotifier<String>> {

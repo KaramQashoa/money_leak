@@ -6,6 +6,7 @@ import '../auth/login_screen.dart';
 // מסך הגדרות
 
 final reminderDays = ValueNotifier(2); // الافتراضي للتذكير يومين
+final currency = ValueNotifier('ILS');
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -48,19 +49,18 @@ class SettingsScreen extends StatelessWidget {
           ),
 
           // currency picker
-          
           ValueListenableBuilder(
-            valueListenable: reminderDays,
-            builder: (context, days, _) => Card(
+            valueListenable: currency,
+            builder: (context, code, _) => Card(
               child: ListTile(
                 title: Text(context.tr('מטבע')),
-                trailing: DropdownButton<int>(
-                  value: days,
-                  items: [
-                    DropdownMenuItem(value: 1, child: Text('₪ ILS')),
-                    DropdownMenuItem(value: 2, child: Text(r'$ USD')),
+                trailing: DropdownButton<String>(
+                  value: code,
+                  items: const [
+                    DropdownMenuItem(value: 'ILS', child: Text('₪ ILS')),
+                    DropdownMenuItem(value: 'USD', child: Text(r'$ USD')),
                   ],
-                  onChanged: (v) => reminderDays.value = v!,
+                  onChanged: (v) => currency.value = v!,
                 ),
               ),
             ),

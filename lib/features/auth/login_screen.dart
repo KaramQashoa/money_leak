@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-
+import '../../core/l10n/strings.dart';
 import '../../core/theme/app_theme.dart';
 import '../main_screen.dart';
 
@@ -17,12 +17,24 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   bool isRegister = false;
 
+  String username = '';
+  String password = '';
+  String fullName = '';
+
+  bool get isValid =>
+    username.trim().isNotEmpty &&
+    password.isNotEmpty &&
+    (!isRegister || fullName.trim().isNotEmpty);
+
   Widget tabButton(String text, bool value) {
     final child = Text(
-      text,
+      context.tr(text),
       style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
     );
-    void onPressed() => setState(() => isRegister = value);
+    void onPressed() => setState(() {
+      isRegister = value;
+      fullName = ''; // خانة الاسم بترجع فاضية
+    });
 
     return Expanded(
       child: SizedBox(
@@ -36,13 +48,14 @@ class _LoginScreenState extends State<LoginScreen> {
 
   // שדה קלט
 
-  Widget inputField(String label, {bool isPassword = false}) {
+  Widget inputField(String label, ValueChanged<String> onChanged,{bool isPassword = false}) {
     return Padding(
       padding: const EdgeInsets.only(top: 12),
       child: TextField(
+        onChanged: (v) => setState(() => onChanged(v)),
         obscureText: isPassword,
         decoration: InputDecoration(
-          labelText: label,
+          labelText: context.tr(label),
           filled: true,
           border: const OutlineInputBorder(),
         ),
@@ -55,8 +68,8 @@ class _LoginScreenState extends State<LoginScreen> {
     return Scaffold(
       // כותרית
       appBar: AppBar(
-        title: const Text(
-          'כניסה / הרשמה',
+        title: Text(
+          context.tr('כניסה / הרשמה'),
           style: TextStyle(
             fontSize: 22,
             fontWeight: FontWeight.bold,
@@ -83,8 +96,8 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
             ),
             const SizedBox(height: 16),
-            const Text(
-              'הכסף נוזל',
+            Text(
+              context.tr('הכסף נוזל'),
               style: TextStyle(
                 fontSize: 40,
                 fontWeight: FontWeight.bold,
@@ -92,31 +105,33 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
             ),
             const SizedBox(height: 8),
-            const Text('מעקב מנויים וחיובים חוזרים'),
+            Text(context.tr('מעקב מנויים וחיובים חוזרים')),
             const SizedBox(height: 24),
             // כפתורים
             Row(
               children: [
-                tabButton('כניסה', false),
+                tabButton(context.tr('כניסה'), false),
                 const SizedBox(width: 18),
-                tabButton('הרשמה', true),
+                tabButton(context.tr('הרשמה'), true),
               ],
             ),
             // שדות קלט
             const SizedBox(height: 12),
-            inputField('שם משתמש'),
-            inputField('סיסמה', isPassword: true),
-            if (isRegister) inputField('שם מלא'),
+            inputField(context.tr('שם משתמש'), (v) => username = v),
+            inputField(context.tr('סיסמה'), (v) => password = v, isPassword: true),
+            if (isRegister) inputField(context.tr('שם מלא'), (v) => fullName = v),
             const SizedBox(height: 24),
             SizedBox(
               width: double.infinity,
               height: 56,
               child: FilledButton(
-                onPressed: () => Navigator.pushReplacement(
+                onPressed: isValid
+                ? () => Navigator.pushReplacement(
                   context,
                   MaterialPageRoute(builder: (context) => const MainScreen()),
-                ),
-                child: const Text('כניסה', style: TextStyle(fontSize: 18)),
+                )
+                : null,
+                child: Text(context.tr('כניסה'), style: TextStyle(fontSize: 18)),
               ),
             ),
           ],
